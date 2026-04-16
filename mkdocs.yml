@@ -1,0 +1,120 @@
+site_name: Keystone Documentation
+site_description: Internal Developer Platform — Self-Service Infrastructure & Day-2 Operations
+site_url: https://keystone.internal.company.com
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: deep orange
+      accent: orange
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+  font:
+    text: Inter
+    code: JetBrains Mono
+  icon:
+    logo: material/server
+    repo: fontawesome/brands/github
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - navigation.indexes
+    - search.suggest
+    - search.highlight
+    - content.tabs.link
+    - content.code.copy
+    - content.code.annotate
+    - toc.follow
+
+extra:
+  generator: false
+  social:
+    - icon: fontawesome/brands/github
+      link: https://github.com/org/infra
+
+copyright: "&copy; 2026 Platform Engineering — Internal Use Only"
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.snippets
+  - pymdownx.mark
+  - pymdownx.emoji:
+      emoji_index: !!python/name:material.extensions.emoji.twemoji
+      emoji_generator: !!python/name:material.extensions.emoji.to_svg
+  - attr_list
+  - md_in_html
+  - tables
+  - def_list
+  - footnotes
+  - toc:
+      permalink: true
+
+plugins:
+  - search
+
+nav:
+  - Home: index.md
+  - Getting Started:
+    - getting-started/index.md
+    - Quick Start: getting-started/quickstart.md
+    - Portal Guide: getting-started/portal.md
+  - Architecture:
+    - architecture/index.md
+    - IaC Pipeline: architecture/pipeline.md
+    - Multi-Account Strategy: architecture/multi-account.md
+  - Services:
+    - services/index.md
+    - Compute:
+      - EKS Kubernetes Cluster: services/eks-cluster.md
+      - ECS Fargate Service: services/ecs-service.md
+      - Lambda Function: services/lambda.md
+    - Data & Storage:
+      - RDS Database: services/rds-database.md
+      - S3 Bucket: services/s3-bucket.md
+      - DynamoDB Table: services/dynamodb.md
+      - ElastiCache Redis: services/redis.md
+      - MSK Kafka Cluster: services/msk.md
+      - DocumentDB (MongoDB): services/documentdb-database.md
+      - Iceberg Data Lake: services/iceberg-table.md
+      - Vector Store: services/vector-store.md
+      - Lake Formation: services/lake-formation.md
+      - Data Access Provisioning: services/data-access.md
+      - Data Classification: services/data-classification.md
+      - Cross-Account Sharing: services/cross-account-share.md
+    - Networking:
+      - VPC Network: services/vpc.md
+      - Route53 DNS Zone: services/route53.md
+    - Onboarding:
+      - AWS Account Vending: services/aws-account.md
+      - SRE Onboarding: services/sre-onboarding.md
+      - XCR Onboarding: services/xcr-onboarding.md
+    - Day-2 Operations:
+      - EKS Cluster Upgrade: services/eks-upgrade.md
+      - ArgoCD GitOps Onboarding: services/argocd-onboarding.md
+  - API Reference: api/index.md
+  - Contributing:
+    - contributing/index.md
+    - Adding a New Service: contributing/new-service.md
